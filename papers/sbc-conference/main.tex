@@ -1,0 +1,25 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[main=english]{babel}
+\babelprovide[import]{english}
+\babelprovide[import]{brazilian}
+\babelprovide[import]{spanish}
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+
+\sloppy
+
+\input{metadata.tex}
+
+\begin{document}
+
+% Choose the paper language after the document starts. Keep only one line active.
+\selectlanguage{english}
+% \selectlanguage{brazilian}
+% \selectlanguage{spanish}
+
+\input{content.tex}
+
+\end{document}

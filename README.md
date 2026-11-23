@@ -38,7 +38,15 @@ A two-page lesson plan template with section headings in English, Brazilian Port
 
 ## Research Papers
 
-Coming soon.
+### SBC Conference Paper
+
+<img src="papers/sbc-conference/preview.png" alt="SBC conference paper preview" width="360">
+
+A multilingual adaptation of the official SBC (Brazilian Computer Society) conference paper template with support for English, Brazilian Portuguese, and Spanish.
+
+[Source](papers/sbc-conference) · [Download ZIP](https://github.com/marcosschlick/latex-templates/releases/latest/download/papers_sbc_conference.zip)
+
+[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?snip_uri=https%3A%2F%2Fgithub.com%2Fmarcosschlick%2Flatex-templates%2Freleases%2Flatest%2Fdownload%2Fpapers_sbc_conference.zip)
 
 ## Presentations
 
@@ -54,4 +62,4 @@ A 16:9 Beamer template with light and dark themes, multilingual section labels, 
 
 ## License
 
-This repository is licensed under the MIT License.
+This repository is licensed under the MIT License. As an exception, `papers/sbc-conference/sbc-template.sty` (SBC / Jomi Hübner & Rafael Bordini) and `papers/sbc-conference/sbc.bst` (adapted from `apalike.bst`, © 1988) remain under their original terms and copyrights.

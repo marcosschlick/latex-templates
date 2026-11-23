@@ -1,0 +1,163 @@
+\maketitle
+
+\begin{abstract}
+  When Peter Parker opens his hand, objects sometimes stay attached. In this
+  fictional case study, Parker builds a wrist-worn inhibitor that lets him
+  briefly damp adhesion. A loose tile makes the effect visible at the bench.
+  A trial on a railing reveals a practical limit: Parker needs a secure
+  handhold before he can use the device to release the other hand.
+\end{abstract}
+
+\begin{keywords}
+  wearable inhibitor; adhesion; manual control; qualitative observation.
+\end{keywords}
+
+% Write the local abstract and keywords in Portuguese or Spanish.
+\localabstract{%
+  Quando Peter Parker abre a mão, alguns objetos continuam presos à luva.
+  Neste estudo de caso fictício, Parker constrói um inibidor de pulso que
+  lhe permite atenuar a aderência por um breve intervalo. Um azulejo solto
+  torna o efeito visível na bancada. Um ensaio com um corrimão revela que
+  Parker precisa de um apoio firme antes de usar o dispositivo para soltar
+  a outra mão.
+}
+
+\localkeywords{%
+  inibidor vestível; aderência; controle manual; observação qualitativa.
+}
+
+\section{Introduction}\label{sec:introduction}
+On the way home to Queens, Peter Parker takes his hand off a fire escape
+and hears a flake of paint hit the pavement. The paint has come away with
+his glove. By morning, a coffee cup follows his open palm all the way from
+the counter to the sink. Wall adhesion still works. What Parker can no
+longer count on is the moment of release.
+
+The premise of a transformation that Parker struggles to control comes from
+\textit{Spider-Man: Brand New Day} \cite{brand-new-day}. This fictional case
+study follows one consequence into the workshop. Parker sets out to give
+himself enough control to put down the cup and still be able to climb the
+stairs by the outside wall.
+
+\section{Related Work}\label{sec:related_work}
+Parker's field study of painted brick identifies a difficulty with using
+patrol observations to judge release: a flake of paint can come away from
+the wall while it still adheres to the glove \cite{parker-surface-failure}.
+Banner describes a bench test in which a loose tile rests on felt
+\cite{banner-release}. If the tile rises with an open hand, the observer
+can see that contact persists after the fingers extend. Section~\ref{sec:development} uses that distinction to test a
+release Parker can request himself.
+
+\section{Development}\label{sec:development}
+\subsection{A release control for the glove}\label{sec:a_release_control_for_the_glove}
+At the bench in Figure~\ref{fig:workbench}, Parker fits an inhibitor cuff
+under his left glove. His thumb rests beside a recessed switch. Holding
+it down briefly weakens adhesion in that hand. Lifting the thumb ends the
+intervention. An early version triggered whenever the fingers straightened,
+until Parker spread his fingers to steady himself against a doorframe and
+the cuff cut his grip.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.4\linewidth]{assets/electronics_workbench.jpg}
+\caption{A spider diagram on the right monitor and coiled cables beside the workbench.}
+\label{fig:workbench}
+\source{\textit{Spider-Man: Brand New Day} (2026).}
+\end{figure}
+
+\subsubsection{Observing a release}\label{sec:observing_a_release}
+Parker lays his palm on the tile, opens his fingers and lifts his wrist.
+Banner watches the gap between tile and felt while Parker watches his hand.
+When the tile rises, Parker presses the switch. For the railing trial he
+keeps both feet on the floor. Figure~\ref{fig:parker} shows the workshop
+setting for this account.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\linewidth]{assets/peter_parker_at_the_bench.jpg}
+\caption{Peter Parker sits unmasked at the bench, looking over his shoulder.}
+\label{fig:parker}
+\source{\textit{Spider-Man: Brand New Day} (2026).}
+\end{figure}
+
+\section{Results and Discussion}\label{sec:results_and_discussion}
+Table~\ref{tab:release} records what Banner could see and what Parker
+had to do. The tile settling onto the felt gave them a clear endpoint.
+The railing stayed bolted in place throughout, so Banner had to watch
+for a gap under the glove itself.
+
+\begin{table}[htbp]
+\centering
+\caption{Release observations from the tile and railing trials.}
+\label{tab:release}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.22\linewidth}p{.33\linewidth}p{.36\linewidth}@{}}
+\hline
+Condition & Parker's action & Banner's observation \\
+\hline
+Tile, cuff idle & Opened his hand and lifted his wrist. & The tile rose with the glove. \\
+Tile, cuff engaged & Pressed the switch with his fingers open. & The tile dropped onto the felt. \\
+Fixed railing & Took hold with his right hand, then pressed the left switch. & The left palm lifted clear while the right hand held. \\
+\hline
+\end{tabular}
+\source{Prepared by the authors (2026).}
+\end{table}
+
+The railing exposed a cost that the tile could not: a clean release can
+itself be a mistake if the hand still carries weight. Parker could change
+hands with his feet planted. These observations leave open whether he
+could recognize the same moment while hanging above the street.
+
+\section{Conclusion}\label{sec:conclusion}
+Parker keeps the manual switch and adds one entry to his patrol notebook:
+find the next hold before releasing this one. The cup can go back on its
+saucer. Before he trusts the cuff on a fire escape, he and Banner still
+need to observe a transfer of weight under support.
+
+% BibTeX (sbc.bst) is kept for SBC compliance; it localizes terms and conjunctions (and/e/y) via \sbcword (except the Spanish phonetic y -> e rule).
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+\clearpage
+\appendix
+
+\sbcappendix{Bench and Railing Safety Protocol}\label{app:protocol}
+Before each trial, Parker and Banner verify the following conditions to ensure
+that adhesion release can be observed without risking a fall or unintended grip
+loss:
+\begin{enumerate}
+  \item \textbf{Bench surface:} place the loose ceramic tile flat on the felt
+        pad so any vertical lift is immediately visible.
+  \item \textbf{Switch check:} confirm the recessed thumb switch returns to the
+        idle position as soon as pressure is removed.
+  \item \textbf{Grounded stance:} during the railing trial, keep both feet flat
+        on the floor before engaging the cuff.
+  \item \textbf{Secondary hold:} establish a firm grip with the unassisted hand
+        before requesting release on the cuffed hand.
+\end{enumerate}
+
+\sbcappendix{Prototype Parameters}\label{app:parameters}
+Table~\ref{tab:prototype} summarizes the configuration used during the bench
+and railing observations described in Section~\ref{sec:development} and
+Appendix~\ref{app:protocol}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the wrist-worn inhibitor prototype configuration.}
+\label{tab:prototype}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{.28\linewidth}p{.65\linewidth}@{}}
+\hline
+Parameter & Configuration \\
+\hline
+Placement & Left wrist cuff worn beneath the glove \\
+Actuation & Momentary recessed thumb switch (hold to damp, release to restore) \\
+Bench test medium & Loose ceramic tile resting on a felt pad \\
+Railing test support & Bolted steel railing with both feet grounded \\
+Release criterion & Visible gap between glove and test surface confirmed by observer \\
+\hline
+\end{tabular}
+\source{Prepared by the authors (2026).}
+\end{table}
