@@ -165,7 +165,8 @@
 \renewenvironment{abstract}{\selectlanguage{english}\sbcabstract}{\endsbcabstract}
 \newenvironment{keywords}{%
       \iflanguage{english}{}{\itshape}%
-      \selectlanguage{english}\sbckeywords{Keywords}}{\endsbckeywords}
+      \parskip\z@\partopsep\z@
+      \sbckeywords{Keywords}\selectlanguage{english}}{\endsbckeywords}
 
 \newcommand{\sbcword}[3]{\iflanguage{english}{#1}{\iflanguage{brazilian}{#2}{#3}}}
 \newcommand{\localabstract}[1]{\iflanguage{english}{}{%
