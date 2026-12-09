@@ -57,6 +57,21 @@
     {\multicitedelim}
     {\usebibmacro{postnote}}
 
+% Spanish phonetic rule: use "e" instead of "y" before surnames starting with /i/ (I-, Í-, or non-diphthong Hi-).
+\ExplSyntaxOn
+\NewDocumentCommand{\spanishand}{m}{%
+    \str_set:NV \l_tmpa_str \namepartfamily
+    \regex_match:nVTF
+        { \A \{? (?: [Ii] | \x{C3}\x{8D} | \x{C3}\x{AD} | \\'\{?[Ii] | [Hh](?:[Ii][^aeiouAEIOU\x{C3}]|\x{C3}\x{8D}|\x{C3}\x{AD}|\\'\{?[Ii]) ) }
+        \l_tmpa_str
+        { \addspace e\space }
+        { \addspace \bibstring{and}\space }
+}
+\ExplSyntaxOff
+\makeatletter
+\DefineBibliographyExtras{spanish}{\let\lbx@finalnamedelim=\spanishand}
+\makeatother
+
 % Typography and slide margins.
 \usefonttheme{serif}
 \setbeamersize{text margin left=10mm,text margin right=10mm}

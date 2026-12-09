@@ -1,6 +1,11 @@
 % Localized section labels and identification fields.
 % Section titles follow the selected language; lesson content remains in English.
 
+% Select a localized string based on the active Babel language: {english}{brazilian}{spanish}.
+\newcommand{\lessonword}[3]{%
+    \iflanguage{brazilian}{#2}{\iflanguage{spanish}{#3}{#1}}%
+}
+
 % Format the ISO lesson date according to the active Babel language.
 \newcommand{\lessondate}{2026-10-23}
 \def\formatlessondate#1-#2-#3\relax{%
@@ -12,102 +17,27 @@
 \newcommand{\displaylessondate}{\expandafter\formatlessondate\lessondate\relax}
 
 % Localized header labels and section titles.
-\newcommand{\identificationtitle}{%
-    \iflessonlanguage{brazilian}{DADOS DE IDENTIFICAÇÃO}{%
-        \iflessonlanguage{spanish}{DATOS DE IDENTIFICACIÓN}{IDENTIFICATION}%
-    }%
-}
-
-\newcommand{\instructorlabel}{%
-    \iflessonlanguage{brazilian}{Professor(a):}{%
-        \iflessonlanguage{spanish}{Profesor(a):}{Instructor:}%
-    }%
-}
+\newcommand{\identificationtitle}{\lessonword{IDENTIFICATION}{DADOS DE IDENTIFICAÇÃO}{DATOS DE IDENTIFICACIÓN}}
+\newcommand{\instructorlabel}{\lessonword{Instructor:}{Professor(a):}{Profesor(a):}}
+\newcommand{\objectivetitle}{\lessonword{OBJECTIVE}{OBJETIVO}{OBJETIVO}}
+\newcommand{\contenttitle}{\lessonword{CONTENT}{CONTEÚDO}{CONTENIDO}}
+\newcommand{\methodologytitle}{\lessonword{METHODOLOGY}{METODOLOGIA}{METODOLOGÍA}}
+\newcommand{\procedurestitle}{\lessonword{PROCEDURES}{PROCEDIMENTOS}{PROCEDIMIENTOS}}
+\newcommand{\resourcestitle}{\lessonword{RESOURCES}{RECURSOS}{RECURSOS}}
+\newcommand{\assessmenttitle}{\lessonword{ASSESSMENT}{AVALIAÇÃO}{EVALUACIÓN}}
+\newcommand{\bibliographytitle}{\lessonword{BIBLIOGRAPHY}{BIBLIOGRAFIA}{BIBLIOGRAFÍA}}
+\newcommand{\observationstitle}{\lessonword{OBSERVATIONS}{OBSERVAÇÕES}{OBSERVACIONES}}
 
 % Identification fields with localized labels.
 \newcommand{\identificationfields}{%
-    \iflessonlanguage{brazilian}{%
-        \textbf{INSTITUIÇÃO:} Avengers Academy, New York Training Center\par
-        \textbf{CURSO:} New Recruit Orientation\par
-        \textbf{SEMESTRE:} Fall 2026\par
-        \textbf{TURMA:} Team Alpha\par
-        \textbf{DISCIPLINA:} Ethics and Civic Responsibility\par
-        \textbf{PROFESSOR(A):} Peter Parker (Spider-Man)\par
-        \textbf{SALA:} Avengers Academy Simulation Room\par
-        \textbf{DATA:} \displaylessondate\par
-        \textbf{HORÁRIO / DIA DA SEMANA:} 2:15--2:45 p.m. / Friday\par
-        \textbf{DURAÇÃO:} 30 minutes
-    }{%
-        \iflessonlanguage{spanish}{%
-            \textbf{INSTITUCIÓN:} Avengers Academy, New York Training Center\par
-            \textbf{CURSO:} New Recruit Orientation\par
-            \textbf{SEMESTRE:} Fall 2026\par
-            \textbf{GRUPO:} Team Alpha\par
-            \textbf{ASIGNATURA:} Ethics and Civic Responsibility\par
-            \textbf{PROFESOR(A):} Peter Parker (Spider-Man)\par
-            \textbf{AULA:} Avengers Academy Simulation Room\par
-            \textbf{FECHA:} \displaylessondate\par
-            \textbf{HORA / DÍA DE LA SEMANA:} 2:15--2:45 p.m. / Friday\par
-            \textbf{DURACIÓN:} 30 minutes
-        }{%
-            \textbf{INSTITUTION:} Avengers Academy, New York Training Center\par
-            \textbf{COURSE:} New Recruit Orientation\par
-            \textbf{SEMESTER:} Fall 2026\par
-            \textbf{CLASS:} Team Alpha\par
-            \textbf{SUBJECT:} Ethics and Civic Responsibility\par
-            \textbf{INSTRUCTOR:} Peter Parker (Spider-Man)\par
-            \textbf{ROOM:} Avengers Academy Simulation Room\par
-            \textbf{DATE:} \displaylessondate\par
-            \textbf{TIME / DAY OF THE WEEK:} 2:15--2:45 p.m. / Friday\par
-            \textbf{DURATION:} 30 minutes
-        }%
-    }%
-}
-
-\newcommand{\objectivetitle}{%
-    \iflessonlanguage{brazilian}{OBJETIVO}{%
-        \iflessonlanguage{spanish}{OBJETIVO}{OBJECTIVE}%
-    }%
-}
-
-\newcommand{\contenttitle}{%
-    \iflessonlanguage{brazilian}{CONTEÚDO}{%
-        \iflessonlanguage{spanish}{CONTENIDO}{CONTENT}%
-    }%
-}
-
-\newcommand{\methodologytitle}{%
-    \iflessonlanguage{brazilian}{METODOLOGIA}{%
-        \iflessonlanguage{spanish}{METODOLOGÍA}{METHODOLOGY}%
-    }%
-}
-
-\newcommand{\procedurestitle}{%
-    \iflessonlanguage{brazilian}{PROCEDIMENTOS}{%
-        \iflessonlanguage{spanish}{PROCEDIMIENTOS}{PROCEDURES}%
-    }%
-}
-
-\newcommand{\resourcestitle}{%
-    \iflessonlanguage{brazilian}{RECURSOS}{%
-        \iflessonlanguage{spanish}{RECURSOS}{RESOURCES}%
-    }%
-}
-
-\newcommand{\assessmenttitle}{%
-    \iflessonlanguage{brazilian}{AVALIAÇÃO}{%
-        \iflessonlanguage{spanish}{EVALUACIÓN}{ASSESSMENT}%
-    }%
-}
-
-\newcommand{\bibliographytitle}{%
-    \iflessonlanguage{brazilian}{BIBLIOGRAFIA}{%
-        \iflessonlanguage{spanish}{BIBLIOGRAFÍA}{BIBLIOGRAPHY}%
-    }%
-}
-
-\newcommand{\observationstitle}{%
-    \iflessonlanguage{brazilian}{OBSERVAÇÕES}{%
-        \iflessonlanguage{spanish}{OBSERVACIONES}{OBSERVATIONS}%
-    }%
+    \textbf{\lessonword{INSTITUTION}{INSTITUIÇÃO}{INSTITUCIÓN}:} Avengers Academy, New York Training Center\par
+    \textbf{\lessonword{COURSE}{CURSO}{CURSO}:} New Recruit Orientation\par
+    \textbf{\lessonword{SEMESTER}{SEMESTRE}{SEMESTRE}:} Fall 2026\par
+    \textbf{\lessonword{CLASS}{TURMA}{GRUPO}:} Team Alpha\par
+    \textbf{\lessonword{SUBJECT}{DISCIPLINA}{ASIGNATURA}:} Ethics and Civic Responsibility\par
+    \textbf{\lessonword{INSTRUCTOR}{PROFESSOR(A)}{PROFESOR(A)}:} Peter Parker (Spider-Man)\par
+    \textbf{\lessonword{ROOM}{SALA}{AULA}:} Avengers Academy Simulation Room\par
+    \textbf{\lessonword{DATE}{DATA}{FECHA}:} \displaylessondate\par
+    \textbf{\lessonword{TIME / DAY OF THE WEEK}{HORÁRIO / DIA DA SEMANA}{HORA / DÍA DE LA SEMANA}:} 2:15--2:45 p.m. / Friday\par
+    \textbf{\lessonword{DURATION}{DURAÇÃO}{DURACIÓN}:} 30 minutes%
 }

@@ -2,25 +2,31 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[main=english]{babel}
-\babelprovide[import]{spanish}
+\babelprovide[import]{english}
 \babelprovide[import]{brazilian}
+\babelprovide[import]{spanish}
 \usepackage[a4paper,top=1.4cm,bottom=1.7cm,left=1.7cm,right=1.7cm,includehead,headheight=1.2cm,headsep=0.25cm]{geometry}
 \usepackage{graphicx}
 \usepackage{fancyhdr}
 \usepackage{colortbl}
 \usepackage{array}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{references.bib}
 
-% Track the selected title language separately from Babel hyphenation rules.
-\newcommand{\lessonlanguage}{english}
-\newcommand{\setlessonlanguage}[1]{%
-    \renewcommand{\lessonlanguage}{#1}%
-    \selectlanguage{#1}%
+% Spanish phonetic rule: use "e" instead of "y" before surnames starting with /i/ (I-, Í-, or non-diphthong Hi-).
+\ExplSyntaxOn
+\NewDocumentCommand{\spanishand}{m}{%
+    \str_set:NV \l_tmpa_str \namepartfamily
+    \regex_match:nVTF
+        { \A \{? (?: [Ii] | \x{C3}\x{8D} | \x{C3}\x{AD} | \\'\{?[Ii] | [Hh](?:[Ii][^aeiouAEIOU\x{C3}]|\x{C3}\x{8D}|\x{C3}\x{AD}|\\'\{?[Ii]) ) }
+        \l_tmpa_str
+        { \addspace e\space }
+        { \addspace \bibstring{and}\space }
 }
-\newcommand{\iflessonlanguage}[3]{%
-    \edef\lessonlanguagecurrent{\lessonlanguage}%
-    \edef\lessonlanguagecheck{#1}%
-    \ifx\lessonlanguagecurrent\lessonlanguagecheck #2\else #3\fi
-}
+\ExplSyntaxOff
+\makeatletter
+\DefineBibliographyExtras{spanish}{\let\lbx@finalnamedelim=\spanishand}
+\makeatother
 
 % General paragraph, header, and page style settings.
 \setlength{\parindent}{0pt}
@@ -58,9 +64,6 @@
         \setlength{\partopsep}{0pt}%
     }%
 }{\end{list}}
-
-% Suppress the default bibliography heading inside the bibliography dossier box.
-\renewcommand{\section}[2]{}
 
 % Localized section labels used by content.tex.
 \input{sections.tex}
